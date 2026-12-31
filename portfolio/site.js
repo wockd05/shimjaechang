@@ -12,3 +12,10 @@ if(big.length&&window.HTMLDialogElement){
  big.forEach(g=>{const b=document.createElement('button');b.type='button';b.className='zoom';b.setAttribute('aria-label',(g.alt||'그림')+' 크게 보기');g.replaceWith(b);b.append(g);b.onclick=()=>{src=g;im.src=g.src;im.alt=g.alt;im.decode().catch(()=>{}).then(()=>go(g,im,()=>d.showModal()))}});
  d.onclick=e=>{if(e.target!==im)close()};d.oncancel=e=>{e.preventDefault();close()};
 }
+if(on&&matchMedia('(hover:hover) and (pointer:fine)').matches)document.querySelectorAll('.now,.t').forEach(c=>{
+ let r,f;const off=()=>{cancelAnimationFrame(f);c.classList.remove('on');c.style.removeProperty('--rx');c.style.removeProperty('--ry')};
+ const box=()=>{const p=c.offsetParent.getBoundingClientRect();return{x:p.left+c.offsetLeft,y:p.top+c.offsetTop,w:c.offsetWidth,h:c.offsetHeight}};
+ const tilt=(n,size)=>Math.max(-1,Math.min(1,n))*Math.min(7,Math.asin(24/(size/2))*57.3);
+ c.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const{clientX:x,clientY:y}=e;cancelAnimationFrame(f);f=requestAnimationFrame(()=>{r=box();c.classList.add('on');c.style.setProperty('--ry',tilt((x-r.x)/r.w*2-1,r.w)+'deg');c.style.setProperty('--rx',-tilt((y-r.y)/r.h*2-1,r.h)+'deg')})});
+ c.addEventListener('pointerleave',off);addEventListener('pageswap',off);addEventListener('pagehide',off);
+});
